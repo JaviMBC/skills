@@ -1,0 +1,7 @@
+{
+  "spark":{"gravity":96,"lift":-42,"spread":0.55,"slope":-0.36,"spin":0},
+  "ember":{"gravity":-60,"lift":-75,"spread":0.54,"slope":0,"spin":190},
+  "shard":{"gravity":182,"lift":-144,"spread":0.56,"slope":0.12,"spin":330},
+  "petal":{"gravity":100,"lift":-65,"spread":0.65,"slope":0,"spin":260},
+  "dust":{"gravity":10,"lift":-16,"spread":0.81,"slope":0.1,"spin":150}
+}

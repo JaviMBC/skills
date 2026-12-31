@@ -4,6 +4,10 @@ Una skill reúne instrucciones para repetir una tarea con criterios claros. Cada
 
 ## [Ataques 2D](ataques-2d/SKILL.md)
 
+[Descarga el comparador de 13 ataques](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/comparador.html) y abre el HTML sin conexión. **Antes** reproduce la versión publicada de cada demo y **Después** añade pausas de impacto, cámara, trayectorias curvas, iluminación y partículas. Elige un ataque en el menú, arrastra la barra o pulsa un golpe. Desactiva **Comparar** para ampliar la versión nueva. **Cámara** permite aislar el zoom y la sacudida. El reloj indica los milisegundos de la animación original.
+
+Las cuatro demos base se conservan para comparar. Para reconstruir el visor tras editar sus fuentes, ejecuta `python3 ataques-2d/scripts/build.py` desde la raíz del repositorio.
+
 Genera animaciones originales para juegos web y WebView con CSS, SVG y una vista previa interactiva. [Descarga la demo](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/demo.html) y abre el archivo HTML en tu navegador. Selecciona Corte lunar, Cometa, Centella o Glaciar y pulsa el control de velocidad para observar el contacto a cámara lenta.
 
 La segunda demo, [Artes celestes](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/artes-celestes.html), incluye Flor fugaz (`petals`), Juicio solar (`gold`), Dragón de jade (`jade`) y Singularidad (`void`). Pulsa «Ver todos» para reproducir los cuatro ataques en secuencia.

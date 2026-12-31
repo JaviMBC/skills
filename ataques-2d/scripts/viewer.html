@@ -1,0 +1,127 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ataques 2D · Comparador</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#253146);font:14px system-ui}main{max-width:1280px;margin:auto}
+header,footer,.line,.marks{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{margin-bottom:10px}button,select{background:transparent;color:inherit;font:inherit;font-weight:550;min-height:44px;padding:0 12px;border:1px solid var(--border,#8894aa66);border-radius:10px;cursor:pointer;touch-action:manipulation}
+option,optgroup{color:#202036;background:white}
+select{flex:1;min-width:0}button[aria-pressed=true],#run{background:#3749ae;color:white;border-color:#3749ae}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+figure{margin:0;position:relative;overflow:hidden;border-radius:13px;background:#10142d}
+figcaption{position:absolute;top:7px;left:8px;font-size:11px;color:white;letter-spacing:.07em;padding:4px 8px;border-radius:6px;background:#10162de0;font-weight:650}
+figure:last-child figcaption{color:#80fce0}
+.screen{display:block;aspect-ratio:20/9}
+.line{margin:8px 0}#bar{flex:1;width:100px;height:32px;accent-color:#00b599}output{font:12px ui-monospace,monospace}
+.marks{margin-bottom:9px}.marks button{font-size:12px;flex:1}footer button{flex:1;white-space:nowrap}
+main.solo .panels{grid-template-columns:1fr}main.solo figure:first-child{display:none}
+@media(max-width:600px){.panels{grid-template-columns:1fr}button,select{font-size:12px;padding:0 7px}footer{display:grid;grid-template-columns:repeat(3,1fr)}.marks button{padding:0 4px}figcaption{font-size:10px}}
+</style>
+<main>
+<header><select id="pick" aria-label="Ataque"></select><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button><button id="view" aria-pressed="true">Comparar</button></header>
+<div class="panels">
+<figure><div class="screen"></div><figcaption>ANTES</figcaption></figure>
+<figure><div class="screen"></div><figcaption>DESPUÉS</figcaption></figure>
+</div>
+<div class="line"><input type="range" min="0" step="1" value="0" id="bar" aria-label="Tiempo de la animación"><output id="clock"></output></div>
+<div class="marks"></div>
+<footer><button id="run">Pausar</button><button id="again">↻ Repetir</button><button id="speed">×1</button><button id="loop" aria-pressed="false">Bucle</button><button id="all">Ver todos</button><button id="cam" aria-pressed="true">Cámara</button></footer>
+</main>
+<script>
+const scenes=[/*SCENES*/];
+const sheet=/*SHEET*/;
+const profiles=/*PROFILES*/;
+/*GENERATOR*/
+/*EFFECTS*/
+const $=q=>document.querySelector(q);
+const pick=$('#pick'),bar=$('#bar'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const roots=[...document.querySelectorAll('.screen')].map(e=>e.attachShadow({mode:'open'}));
+const groups=['Duelo lunar','Artes celestes','Doble filo','Ritos del Eclipse'];
+const catalog=[
+ [0,'cut','Corte lunar','spark'],[0,'fire','Cometa','ember'],[0,'bolt','Centella','spark'],[0,'ice','Glaciar','shard'],
+ [1,'petals','Flor fugaz','petal'],[1,'gold','Juicio solar','spark'],[1,'jade','Dragón de jade','dust'],[1,'void','Singularidad','dust'],
+ [2,'cut','Doble filo','spark',[420,910]],
+ [3,'bird','Fénix','ember'],[3,'bind','Cadenas','spark'],[3,'tide','Leviatán','shard'],[3,'mirror','Espejismo','spark',[420,680,1000]]
+];
+groups.forEach((g,n)=>{
+ const group=document.createElement('optgroup');group.label=g;
+ catalog.forEach(([scene,id,name],i)=>{if(scene===n)group.append(new Option(name,i))});
+ pick.append(group);
+});
+let index=8,panels=[],duration,hits,ms=0,rate=1,playing=false,loop=false,tour=false,cam=true,raf,start,wait;
+function scene(root,improved){
+ const [group,id,,kind,contact]=catalog[index];
+ const {stage,emit,times,colors}=scenes[group](root);
+ duration=times[id];hits=contact||[duration/2];
+ emit(id);
+ const [ink,deep,accent,angle]=colors[id];
+ stage.style.setProperty('--ink',ink);stage.style.setProperty('--deep',deep);
+ stage.style.setProperty('--accentFx',accent);stage.style.setProperty('--d',duration+'ms');
+ stage.querySelector('#axis')?.setAttribute('transform','rotate('+angle+')');
+ stage.setAttribute('class','play new '+id);
+ const enhanced=improved&&!motion.matches;
+ const effects=enhanced?enhance(stage,group===2?'double':id,duration,hits,kind,colors[id],innerWidth<600):[];
+ const effectSet=new Set(effects);
+ let tracks=stage.getAnimations({subtree:true}).filter(a=>!effectSet.has(a)&&a.animationName!=='pulse'&&a.effect.target.closest('svg')===stage);
+ if(motion.matches && hits.length>1){
+   for(const a of tracks)a.cancel();
+   const dot=stage.querySelector('.quiet');
+   tracks=hits.map(hit=>dot.animate([{opacity:0},{opacity:.66,offset:.4},{opacity:0}],{delay:hit-80,duration:200}));
+ }
+ for(const a of tracks){a.pause();a.currentTime=0}
+ return {tracks,effects,enhanced};
+}
+function draw(value){
+ ms=Math.min(duration,Math.max(0,value));bar.value=ms;
+ $('#clock').textContent=Math.round(ms)+' / '+duration+' ms';
+ for(const {tracks,effects,enhanced} of panels){
+   const t=enhanced?poseTime(ms,hits,duration):ms;
+   for(const a of tracks)a.currentTime=t;
+   for(const a of effects)a.currentTime=ms;
+   if(effects.length&&!cam)effects.at(-1).currentTime=0;
+ }
+}
+function stop(){
+ playing=false;cancelAnimationFrame(raf);clearTimeout(wait);
+ $('#run').textContent=ms>=duration?'Reproducir':'Continuar';
+}
+function run(){
+ stop();if(ms>=duration)draw(0);
+ playing=true;start=performance.now()-ms/rate;$('#run').textContent='Pausar';
+ function step(now){
+   draw((now-start)*rate);
+   if(ms<duration)raf=requestAnimationFrame(step);
+   else{
+     stop();
+     if(loop||tour)wait=setTimeout(()=>{if(loop)run();else if(index<catalog.length-1)load(index+1);else setTour(false)},340);
+   }
+ }
+ raf=requestAnimationFrame(step);
+}
+function load(n,auto=true){
+ stop();index=(n+catalog.length)%catalog.length;pick.value=index;
+ panels=roots.map((root,i)=>scene(root,i===1));
+ bar.max=duration;
+ const marks=$('.marks');marks.replaceChildren();
+ const cues=[['Carga',Math.round(hits[0]*.7)],...hits.map((h,i)=>[hits.length===1?'Impacto':'Golpe '+(i+1),h]),['Dispersión',Math.round(hits.at(-1)+Math.min(175,duration*.15))]];
+ for(const [label,t] of cues){
+   const b=document.createElement('button');b.textContent=label;b.title=t+' ms';
+   b.onclick=()=>{setTour(false);stop();draw(t);$('#run').textContent='Continuar'};marks.append(b);
+ }
+ draw(0);if(auto)run();else stop();
+}
+function setTour(v){tour=v;$('#all').textContent=v?'Detener':'Ver todos'}
+function choose(n){setTour(false);load(n)}
+pick.onchange=()=>choose(Number(pick.value));
+$('#prev').onclick=()=>choose(index-1);$('#next').onclick=()=>choose(index+1);
+bar.oninput=()=>{setTour(false);stop();draw(+bar.value)};
+$('#again').onclick=()=>{setTour(false);draw(0);run()};
+$('#run').onclick=()=>{setTour(false);if(playing)stop();else run()};
+$('#speed').onclick=e=>{rate=rate===1 ? .5 : rate===.5 ? .25 : 1;e.target.textContent='×'+String(rate).replace('.',',');if(playing)run()};
+function setLoop(v){loop=v;$('#loop').setAttribute('aria-pressed',loop)}
+$('#loop').onclick=()=>{setTour(false);setLoop(!loop);if(loop&&!playing)run();else clearTimeout(wait)};
+$('#all').onclick=()=>{setLoop(false);setTour(!tour);if(tour)load(0);else stop()};
+$('#cam').onclick=e=>{cam=!cam;e.target.setAttribute('aria-pressed',cam);draw(ms)};
+$('#view').onclick=e=>e.target.setAttribute('aria-pressed',!$('main').classList.toggle('solo'));
+motion.onchange=()=>{setLoop(false);setTour(false);load(index,false);draw(hits.at(-1))};
+load(index,false);draw(hits.at(-1)+35);
+</script></html>
