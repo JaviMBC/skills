@@ -16,3 +16,11 @@ Usa objetivos de al menos 44 × 44 píxeles CSS donde quepan, nombres accesibles
 Verifica con ratón, pantalla táctil y teclado. Cuenta acciones tras tocar, mantener y soltar, arrastrar fuera, cancelar, perder foco, cambiar de escena, añadir un segundo dedo y repetir toques rápidos. Cada toque válido produce una sola acción. Una pulsación larga nunca activa el toque breve. Tras cancelar no debe quedar ningún temporizador ni efecto sostenido. Comprueba que se puede volver a usar el objeto y que los controles vecinos siguen accesibles. Indica qué dispositivos y casos probaste.
 
 Para verificar el controlador de referencia ejecuta node scripts/test-press.mjs desde la carpeta de la skill con playwright-core, Chromium y WebKit disponibles. PLAYWRIGHT_CORE permite indicar la ruta absoluta al módulo instalado. El ensayo usa una página local en memoria. Compleméntalo con pruebas de la escena integrada.
+
+## Escenas con varios objetos
+
+Haz un inventario por tamaño y variante. Agrupa los detalles que formen una sola pieza visual, por ejemplo una maceta y sus hojas. Conserva las acciones funcionales de cofres, puertas o álbumes al tocar. Reserva la pulsación larga para una reacción reversible y nunca cobres ni entregues recompensas por repetirla.
+
+Para SVG separa la transformación de posición en el grupo exterior y la reacción en el interior. Usa transform-box: fill-box y elige el pivote según el objeto. Un colgante oscila desde arriba y una planta desde la base. No sustituyas la matriz de colocación al animar. Mantén identificadores de gradientes y recortes aislados. Inserta únicamente SVG construido por código de confianza. Usa la geometría del dibujo para colocar los controles, recalcula al cambiar el tamaño y cancela el gesto anterior al sustituir la escena.
+
+Prueba los controles con el personaje, los diálogos y las piezas superpuestas visibles. Importa scripts/check-targets.mjs en la prueba de Playwright y ejecuta await checkTargets(page, selector) con un selector de botones visibles de la escena. Revisa las coordenadas informadas, prueba también los bordes, la orientación y las variantes más pobladas. Un clic programático no detecta que otro elemento tape el objeto. Repite el recorrido con movimiento reducido y comprueba que al soltar se restaura el estado visual.
