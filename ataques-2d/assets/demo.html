@@ -86,6 +86,31 @@ SOFTWARE.
 @keyframes fire{0%,28%{opacity:0;transform:scale(.12)}37%{opacity:1;transform:scale(.8);animation-timing-function:linear}50%{opacity:1;transform:translate(308px,26px)}55%,100%{opacity:0;transform:translate(324px,26px) scale(1.4)}}
 @keyframes frost{0%,38%{opacity:0;transform:scaleY(0)}50%,66%{opacity:1;transform:scaleY(1)}89%,100%{opacity:0;transform:translateY(-13px)}}
 @keyframes bolt{0%,45%{opacity:0;transform:translateY(-202px)}50%,58%{opacity:1;transform:none}71%,100%{opacity:0}}
+.play .veil{animation:dim var(--d) both}
+.play .seal{animation:seal var(--d) both}
+.play .floorLight,.play .halo{transform-origin:615px 211px;animation:light var(--d) both}
+.play .floorLight{transform-origin:615px 274px}
+.play .mote{animation:scatter var(--d) linear both}
+.play.cut .echo,.play.fire .flare,.play.bolt .fork,.play.ice .shatter{
+ transform-origin:615px 211px;animation:echo var(--d) both}
+.play.fire .flare{animation-name:inferno}
+.play.bolt .fork{animation-name:branch}
+.play.ice .shatter{transform-origin:615px 275px;animation-name:crack}
+@keyframes dim{0%,95%,100%{opacity:0}32%,55%{opacity:.52}}
+@keyframes seal{0%,60%,100%{opacity:0;transform:rotate(-60deg) scale(.45)}30%{opacity:.95;transform:rotate(0) scale(1)}46%{opacity:.45;transform:rotate(22deg) scale(1.2)}}
+@keyframes light{0%,44%{opacity:0;transform:scale(.3)}52%{opacity:.8;transform:scale(1)}92%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes scatter{
+ 0%,49.9%{opacity:0;transform:translate(0,0) scale(.12)}
+ 53%{opacity:1;transform:translate(var(--ax),var(--ay)) rotate(var(--angle))}
+ 65%{opacity:1;transform:translate(var(--bx),var(--by)) rotate(var(--turn))}
+ 80%{opacity:.68}
+ 100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--end)) scale(.12)}
+}
+@keyframes echo{0%,41%{opacity:0;transform:translateX(-170px) rotate(-17deg)}51%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateX(64px) rotate(13deg)}}
+@keyframes inferno{0%,49%{opacity:0;transform:scale(.12) rotate(-90deg)}58%{opacity:1;transform:scale(.92) rotate(0)}86%,100%{opacity:0;transform:scale(1.28) rotate(65deg)}}
+@keyframes branch{0%,48%{opacity:0;transform:scale(.3)}53%{opacity:1;transform:scale(1)}75%,100%{opacity:0;transform:scale(1.12)}}
+@keyframes crack{0%,42%{opacity:0;transform:scale(.15)}51%,68%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1.15)}}
+@media(max-width:580px){.mote:nth-child(even){display:none}}
 @media(prefers-reduced-motion:reduce){
 #arena *{animation:none!important}
 #arena.play .quiet{opacity:.85}
@@ -115,6 +140,14 @@ SOFTWARE.
 <g stroke="#948ac0" opacity=".32" fill="none"><path d="M0 262H800M0 287H800M0 325H800M337 243L258 360M463 243L542 360M225 243L0 337M575 243L800 337"/><ellipse cx="400" cy="275" rx="157" ry="23"/><ellipse cx="400" cy="275" rx="135" ry="19"/><path d="M255 275L400 257 545 275 400 293Z"/></g>
 <g fill="#0c1027"><path d="M0 0H143L103 15 108 22 63 18 40 38 84 35 116 49 75 47 35 65 21 183 0 213ZM800 0H695L727 14 694 23 747 19 779 43 754 101 774 83 800 193ZM0 360V279L39 318 32 291 62 324 129 315 89 335 273 360H580L714 329 686 316 746 323 784 287 778 314 800 292V360Z"/></g>
 <g id="leaves" fill="#f096ad"/>
+<path class="fx veil" fill="#050527" d="M0 0H800V360H0Z"/>
+<g transform="translate(178 271) scale(1 .24)" fill="none" stroke="var(--ink)" stroke-width="4">
+<g class="fx seal"><circle r="104"/><circle r="95" stroke-dasharray="14 5 2 4"/><path d="M0-90L78 45H-78ZM0 90L78-45H-78Z"/></g></g>
+<circle class="fx halo" cx="615" cy="211" r="152" fill="url(#magic)"/>
+<ellipse class="fx floorLight" cx="615" cy="274" rx="177" ry="33" fill="url(#magic)"/>
+<g class="fx shatter" fill="none" stroke="#adfaff" stroke-width="2">
+<path d="M610 274L527 278 551 284 452 302 506 297 489 309M622 270L685 283 676 289 763 304M576 263L531 255 465 261M648 264L731 253"/>
+<ellipse cx="615" cy="275" rx="144" ry="27" stroke-dasharray="22 6 3 6"/></g>
 <ellipse cx="615" cy="274" rx="55" ry="8" fill="#101128"/>
 <g class="enemy"><g class="core">
 <path fill="#170e32" stroke="#9255dd" stroke-width="3" d="M578 214Q544 201 559 160Q563 185 584 179L618 172 654 186Q680 173 667 144Q697 182 660 209L681 235 654 228Q651 263 676 252Q653 275 628 250L616 263 596 246 566 258 578 232 550 240Z"/>
@@ -164,11 +197,23 @@ SOFTWARE.
 <path fill="white" d="M657 0H683L619 93 653 83 583 182 616 165 594 224 605 177 564 201 631 99 598 111Z"/>
 <path fill="none" stroke="#f3c4ff" stroke-width="4" d="M605 89L539 58 531 73 465 19M631 125L709 91 704 122 780 69"/>
 </g>
+<g class="fx echo" fill="#a2ffff">
+<path d="M184 265Q520 242 761 127Q592 237 184 265ZM264 274Q566 244 737 169Q585 251 264 274Z"/>
+<path fill="white" d="M310 98Q684 90 690 187Q663 101 310 98Z"/></g>
+<g class="fx flare" fill="#ff661f">
+<path id="flame" d="M619 211Q483 154 583 58Q549 122 595 143L576 106Q635 142 619 211Z"/>
+<use href="#flame" transform="rotate(90 615 211)"/><use href="#flame" transform="rotate(180 615 211)"/><use href="#flame" transform="rotate(270 615 211)"/>
+<circle cx="615" cy="211" r="77" fill="none" stroke="#ffdc54" stroke-width="7" stroke-dasharray="93 28"/></g>
+<g class="fx fork" fill="none" stroke-linejoin="bevel">
+<path id="arcs" stroke="currentColor" color="#a04dff" stroke-width="8" d="M614 208L554 173 544 195 472 140 483 165 422 134M622 198L704 167 685 153 776 109M612 208L652 258 686 241 744 292M607 210L550 258 526 241 450 289M552 180L524 113 502 105"/>
+
+<path stroke="white" stroke-width="2" d="M614 208L554 173 544 195 472 140 483 165 422 134M622 198L704 167 685 153 776 109M612 208L652 258 686 241 744 292M607 210L550 258 526 241 450 289M552 180L524 113 502 105"/></g>
 <circle class="fx wave" cx="615" cy="211" r="54" fill="none" stroke="var(--ink)" stroke-width="3"/>
 <g class="fx burst">
 <circle cx="615" cy="211" r="69" fill="url(#magic)"/>
 <path fill="white" d="M615 137L625 195 710 163 634 214 667 266 614 225 546 265 594 214 510 194 604 197Z"/>
 <g id="rays" fill="var(--ink)"/></g>
+<g id="spray" transform="translate(615 211)" aria-hidden="true"/>
 <circle class="quiet" cx="615" cy="211" r="72" stroke="var(--ink)" stroke-width="5" fill="none"/>
 </svg>
 <nav aria-label="Elegir y lanzar ataque">
@@ -194,8 +239,40 @@ for(let i=1;i<=88;i++){
  if(i<17)draw('rays','path',{d:'M-3 -48L0 -'+(65+i%4*11)+' 3 -48Z',transform:'translate(615 211) rotate('+(i*22.5)+')'});
 }
 const times={cut:880,fire:1240,bolt:1100,ice:1480};
+// Reuse a bounded pool. Angles follow the golden angle for even coverage.
+const shapes={
+ cut:'M-19 0L2 -1.6 9 0 2 1.6Z',
+ fire:'M-8 0Q4 -6 5 0Q4 6 -8 0Z',
+ bolt:'M-11 0L1 -3 -1 0 12 -1 -4 4 -2 1Z',
+ ice:'M-10 0L1 -5 9 0 3 4Z'
+};
+const particles=Array.from({length:48},()=>{
+ const node=document.createElementNS(stage.namespaceURI,'path');
+ node.setAttribute('class','fx mote');
+ $('#spray').append(node);
+ return node;
+});
+function emit(id){
+ particles.forEach((node,i)=>{
+  const angle=i*2.39996, power=85+(i*47)%110;
+  const x=Math.cos(angle)*power*(id==='cut'?1.5:1);
+  let y=Math.sin(angle)*power*.82;
+  if(id==='cut')y=y*.5-x*.26;
+  if(id==='ice')y=-Math.abs(y)*1.32;
+  const drift={fire:-85,cut:0,ice:158,bolt:8}[id];
+  const spin=id==='ice'?280:id==='fire'?-75:0;
+  const direction=Math.atan2(y,x)*180/Math.PI;
+  const vars={ax:x*.19,ay:y*.19,bx:x*.72,by:y*.72+drift*.1,x,y:y+drift,
+    angle:direction,turn:direction+spin*.42,end:direction+spin};
+  for(const [key,value] of Object.entries(vars))
+   node.style.setProperty('--'+key,value.toFixed(2)+(['angle','turn','end'].includes(key)?'deg':'px'));
+  node.setAttribute('d',shapes[id]);
+  node.setAttribute('fill',i%3===0?'white':i%3===1?'var(--ink)':id==='ice'?'url(#gem)':id==='fire'?'#ffda57':id==='bolt'?'#ecbcff':'#acffff');
+ });
+}
 let selected='cut',factor=1,timer;
 function play(id){
+ if(!stage.hasAttribute("data-effect")||selected!==id){emit(id);stage.dataset.effect=id}
  selected=id;
  clearTimeout(timer);
  stage.setAttribute('class','');
