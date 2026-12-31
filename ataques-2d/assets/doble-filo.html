@@ -139,10 +139,67 @@ nav{grid-template-columns:1fr}
 #arena.play .quiet{animation:signal var(--d) linear both!important}
 @keyframes signal{0%,24%,42%,58%,85%,100%{opacity:0}30%{opacity:.5}65%{opacity:.85}}
 }
+
+nav{grid-template-columns:1fr 1fr}
+nav button[aria-pressed=true]{--tone:#43dfdc}
+#seek{width:100%;margin:0;accent-color:#21aaa9;height:32px;cursor:ew-resize}
+#time{font-variant-numeric:tabular-nums}
+#arena.new{--ink:#42efea!important}
+.new .shadow,.new .arc,.new .echo,.new .burst,.new .first,.new .seal,.new .wave{display:none}
+.new .move{animation-name:lunge!important}
+.new .arm{animation-name:cutting!important}
+.new .coat{animation-name:balance;transform-origin:171px 225px}
+.new .scarf{transform-origin:168px 193px;animation:silk var(--d) both}
+.new .enemy{animation-name:stagger!important}
+.new .veil{animation-name:shade}
+.new .trailA{animation:sweepA var(--d) both}
+.new .trailB{animation:sweepB var(--d) both}
+.new .flareA{animation:contactA var(--d) both}
+.new .flareB{animation:contactB var(--d) both}
+.new .floorLight,.new .halo{fill:url(#sunlight)}
+.new .mote:nth-child(3n){fill:#ffb13e}
+.new .mote:nth-child(3n+1){fill:#fff6bc}
+.new .mote:nth-child(3n+2){fill:#53f9ee}
+.new .glint{animation:edge var(--d) both}
+.new .wind{animation:wind var(--d) both}
+.new .rim{animation:rim var(--d) both}
+@keyframes shade{0%,100%{opacity:0}22%,74%{opacity:.39}}
+.new .ground{opacity:1;animation:ground var(--d) both}
+@keyframes ground{0%,100%{transform:none}16%{transform:translateX(-11px);animation-timing-function:cubic-bezier(.58,0,.54,1)}30%,33%{transform:translateX(295px)}39%{transform:translateX(302px)}54%{transform:translateX(262px);animation-timing-function:cubic-bezier(.72,0,.4,1)}65%,69%{transform:translateX(295px)}74%{transform:translateX(307px)}86%{opacity:.35;transform:translateX(104px)}96%{transform:none}}
+@keyframes lunge{
+ 0%,100%{transform:none}16%{transform:translateX(-11px);animation-timing-function:cubic-bezier(.58,0,.54,1)}
+ 30%,33%{transform:translateX(295px)}39%{transform:translateX(302px)}
+ 54%{transform:translateX(262px);animation-timing-function:cubic-bezier(.72,0,.4,1)}
+ 65%,69%{transform:translateX(295px)}74%{transform:translateX(307px)}
+ 86%{transform:translate(104px,-38px)}96%{transform:translate(0,0)}}
+@keyframes cutting{
+ 0%,100%{transform:none}17%{transform:rotate(-82deg)}23%{transform:rotate(-74deg);animation-timing-function:ease-in}
+ 30%,33%{transform:rotate(12deg)}43%{transform:rotate(46deg)}
+ 56%{transform:rotate(56deg);animation-timing-function:ease-in}
+ 65%,69%{transform:rotate(12deg)}76%{transform:rotate(-59deg)}90%{transform:rotate(-12deg)}}
+@keyframes balance{0%,100%{transform:none}16%{transform:translateY(7px) rotate(-14deg)}30%,33%{transform:rotate(11deg)}54%{transform:translateY(6px) rotate(12deg)}65%,69%{transform:rotate(-5deg)}80%{transform:rotate(-12deg)}95%{transform:translateY(5px) rotate(6deg)}}
+@keyframes silk{0%,100%{transform:none}19%{transform:rotate(12deg)}30%{transform:rotate(-13deg) scaleX(1.34)}41%{transform:rotate(15deg)}60%{transform:rotate(-16deg)}73%{transform:scaleX(1.3) rotate(17deg)}90%{transform:scaleX(.55) rotate(-24deg)}}
+@keyframes stagger{0%,30%,50%,65%,100%{transform:none}33%{transform:translate(4px,2px) rotate(2deg)}39%{transform:translate(19px,6px) rotate(9deg)}69%{transform:translate(6px,-3px)}77%{transform:translate(51px,-31px) rotate(24deg)}91%{transform:translate(5px,4px) rotate(-6deg)}}
+@keyframes sweepA{0%,21%,43%,100%{opacity:0}29%,33%{opacity:1}}
+@keyframes sweepB{0%,54%,81%,100%{opacity:0}64%,69%{opacity:1}}
+@keyframes contactA{0%,29.95%{opacity:0;transform:scale(.3)}30%,33%{opacity:1;transform:scale(.72)}45%,100%{opacity:0;transform:scale(1.09)}}
+@keyframes contactB{0%,64.95%{opacity:0;transform:scale(.3)}65%,69%{opacity:1;transform:scale(1)}82%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes edge{0%,5%,35%,43%,72%,100%{opacity:0}16%,55%{opacity:.9}}
+@keyframes wind{0%,18%{opacity:0;transform:translateX(-180px)}27%{opacity:1}39%,100%{opacity:0;transform:translateX(82px)}}
+@keyframes rim{0%,64.9%{opacity:0;transform:scale(.1)}69%{opacity:.9}88%,100%{opacity:0;transform:scale(1.48)}}
 </style>
 <main>
 <svg id="arena" viewBox="0 0 800 360" role="img" aria-label="Espadachina de bufanda roja frente a un espíritu con máscara en un bosque a la luz de la luna" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<linearGradient id="tide" x1="0" x2="1" y1="0" y2=".6">
+<stop stop-color="#4162ff" stop-opacity="0"/><stop offset=".55" stop-color="#1679ff" stop-opacity=".36"/><stop offset=".87" stop-color="#13f7e3"/><stop offset="1" stop-color="#eeffff"/></linearGradient>
+<linearGradient id="ember" x1="0" x2="1" y1="0" y2=".6">
+<stop stop-color="#ff4166" stop-opacity="0"/><stop offset=".56" stop-color="#ff6926" stop-opacity=".44"/><stop offset=".9" stop-color="#ffcf4b"/><stop offset="1" stop-color="#fffadf"/></linearGradient>
+<radialGradient id="sunlight"><stop stop-color="#fffbd2"/><stop offset=".22" stop-color="#ffca4c" stop-opacity=".85"/><stop offset="1" stop-color="#ff581c" stop-opacity="0"/></radialGradient>
+<path id="ribbon" d="M-104 -91A138 138 0 0 1 138 0L106 0Q96 -154 -104 -91Z"/>
+<path id="filament" d="M-74 -114Q90 -210 138 0Q95 -191 -74 -114M22 -149Q122 -134 150 -21Q116 -138 22 -149" fill="#edffff"/>
+<g id="flash"><path d="M-126 0L-12 -4 -36 -38 -5 -10 0 -45 5 -9 36 -20 11 -3 133 0 9 4 29 24 5 10 0 39 -5 9 -34 26 -11 4Z" fill="#fffdf3"/></g>
+
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0e1233"/><stop offset=".46" stop-color="#41448a"/><stop offset=".75" stop-color="#c187a1"/><stop offset="1" stop-color="#33395e"/></linearGradient>
 <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#474774"/><stop offset=".36" stop-color="#252846"/><stop offset="1" stop-color="#0b0f26"/></linearGradient>
 <radialGradient id="aura"><stop stop-color="#a8ecff" stop-opacity=".6"/><stop offset="1" stop-color="#6f89ff" stop-opacity="0"/></radialGradient>
@@ -181,13 +238,15 @@ nav{grid-template-columns:1fr}
 <path fill="#30153f" d="M581 184L607 194 604 206 588 201ZM644 184L617 194 620 206 637 201ZM603 214L612 219 622 213 612 229Z"/>
 <path fill="#ff387d" d="M587 190L605 197 600 201ZM638 190L620 197 624 201ZM612 168L618 180 612 189 606 180Z"/>
 </g></g>
+<g class="fx wind" fill="url(#tide)"><path d="M10 183L421 172 373 181ZM28 209L448 207 372 216ZM81 239L432 223 371 238ZM114 259L420 247 411 254Z"/></g>
+<g class="fx ground"><ellipse cx="180" cy="275" rx="58" ry="7" fill="#101128"/></g>
 <g class="move">
-<ellipse cx="180" cy="275" rx="58" ry="7" fill="#101128"/>
+<ellipse class="shadow" cx="180" cy="275" rx="58" ry="7" fill="#101128"/>
 <path fill="#13152c" stroke="#8794c0" stroke-width="2" d="M161 222L192 222 216 241 220 266 234 274 206 274 196 250 176 243 150 265 155 274 122 274 137 261Z"/>
 <g class="coat">
-<path fill="#981b45" d="M174 192Q132 192 113 165L69 160 99 172 84 176Q126 175 132 202L168 209Z"/>
+<g class="scarf"><path fill="#981b45" d="M174 192Q132 192 113 165L69 160 99 172 84 176Q126 175 132 202L168 209Z"/>
 <path fill="#ff5264" d="M178 194Q134 219 91 192L54 207 92 200Q130 232 177 202Z"/>
-<path fill="#232346" stroke="#a3c7ef" stroke-width="2" d="M165 189L191 190 194 219 207 248 170 237 129 246 154 215Z"/>
+</g><path fill="#232346" stroke="#a3c7ef" stroke-width="2" d="M165 189L191 190 194 219 207 248 170 237 129 246 154 215Z"/>
 <path fill="#575887" d="M160 199L180 204 162 217 145 229Z"/>
 <path fill="#f8be63" d="M154 218L195 215 195 223 151 226Z"/>
 <path fill="#ffcead" d="M161 161H205V181L190 196 164 184Z"/>
@@ -197,6 +256,11 @@ nav{grid-template-columns:1fr}
 <path fill="#fa3855" d="M154 182L195 191 192 201 151 194Z"/>
 </g>
 <g class="arm">
+<g transform="translate(186 207) rotate(-11)">
+<g class="fx trailA"><use href="#ribbon" fill="url(#tide)"/><use href="#filament"/></g>
+<g class="fx trailB" transform="scale(1 -.79)"><use href="#ribbon" fill="url(#ember)"/><use href="#filament"/></g>
+</g>
+<g class="fx glint" transform="translate(318 182)"><circle r="33" fill="url(#magic)"/><use href="#spark" transform="scale(2 3)" fill="white"/></g>
 <path fill="#36315c" stroke="#e0e9ff" stroke-width="3" d="M176 200L190 200 200 213 215 209 217 222 192 226 175 215Z"/>
 <path fill="#eefaff" stroke="#89f7ff" stroke-width="2" d="M226 209L320 181 298 195 227 217Z"/>
 <path stroke="#ffcb67" stroke-width="6" d="M200 220L228 212M221 201L230 225"/>
@@ -238,12 +302,19 @@ nav{grid-template-columns:1fr}
 <path fill="white" d="M615 137L625 195 710 163 634 214 667 266 614 225 546 265 594 214 510 194 604 197Z"/>
 <g id="rays" fill="var(--ink)"/></g>
 <g class="fx first"><circle cx="615" cy="211" r="80" fill="url(#magic)"/><use href="#rays" /></g><g id="spray" transform="translate(615 211)" aria-hidden="true"/>
+<g transform="translate(615 211)">
+<g transform="rotate(43)"><g class="fx flareA"><circle r="73" fill="url(#magic)"/><use href="#flash"/><path fill="#61f7ec" d="M11 12L84 41 22 12ZM9 -21L61 -69 12 -15ZM29 8L112 16 26 5Z"/></g></g>
+<g transform="rotate(-32)"><g class="fx flareB"><circle r="75" fill="url(#sunlight)"/><use href="#flash"/></g>
+<g class="fx rim" stroke="#ffd681" fill="none"><ellipse rx="104" ry="51" stroke-width="2" stroke-dasharray="82 14 29 8"/><ellipse rx="111" ry="55" stroke-dasharray="12 24 69 60"/></g></g>
+</g>
 <circle class="quiet" cx="615" cy="211" r="72" stroke="var(--ink)" stroke-width="5" fill="none"/>
 </svg>
-<nav aria-label="Elegir y lanzar ataque">
-<button data-id="cut" style="--tone:#38c8c8" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M22 1L20 8 10 17 7 14ZM4 12L12 20 10 22 7 19 3 23 1 21 5 17 2 14Z"/></svg>Doble filo · Lanzar combo</button>
+<nav aria-label="Versión del combo">
+<button data-mode="old" aria-pressed="false">Antes</button>
+<button data-mode="new" aria-pressed="true">Después</button>
 </nav>
-<footer><button id="repeat">↻ Repetir</button><button id="speed" aria-pressed="false">Velocidad ×1</button><output aria-live="polite"></output></footer>
+<input id="seek" type="range" min="0" max="1400" step="1" value="0" aria-label="Instante del combo en milisegundos">
+<footer><button id="repeat">↻ Repetir</button><button id="speed" aria-pressed="false">Velocidad ×1</button><button id="one">Golpe 1</button><button id="two">Golpe 2</button><output id="time"></output></footer>
 </main>
 <script>
 const $=s=>document.querySelector(s),stage=$('#arena');
@@ -259,7 +330,7 @@ for(let i=1;i<=88;i++){
  if(i<30)draw('leaves','ellipse',{rx:4,ry:1.6,transform:'translate('+x+' '+(i*53%340)+') rotate('+(i*37)+')'});
  if(i<17)draw('rays','path',{d:'M-3 -48L0 -'+(65+i%4*11)+' 3 -48Z',transform:'translate(615 211) rotate('+(i*22.5)+')'});
 }
-const times={cut:1400,fire:1240,bolt:1100,ice:1480};
+const times={cut:1400};
 // Reuse a bounded pool. Angles follow the golden angle for even coverage.
 const shapes={
  cut:'M-19 0L2 -1.6 9 0 2 1.6Z',
@@ -291,31 +362,50 @@ function emit(id){
   node.setAttribute('fill',i%3===0?'white':i%3===1?'var(--ink)':id==='ice'?'url(#gem)':id==='fire'?'#ffda57':id==='bolt'?'#ecbcff':'#acffff');
  });
 }
-let selected='cut',factor=1,timer;
-function play(id){
- if(!stage.hasAttribute("data-effect")||selected!==id){emit(id);stage.dataset.effect=id}
- selected=id;
- clearTimeout(timer);
+const model={mode:'new',slow:false,paused:false,duration:times.cut};
+const seek=$('#seek');
+let animations=[],frame=0;
+emit('cut');
+function show(ms){
+ seek.value=ms;
+ $('#time').textContent=Math.round(ms*(model.slow?2:1))+' ms';
+}
+function tick(){
+ const ms=Math.min(model.duration,animations[0]?.currentTime??model.duration);
+ show(ms);
+ if(ms<model.duration)frame=requestAnimationFrame(tick);
+}
+function play(ms=0,paused=false){
+ cancelAnimationFrame(frame);
+ model.paused=paused;
  stage.setAttribute('class','');
  stage.getBoundingClientRect();
- const duration=times[id]*factor;
- for(const b of document.querySelectorAll('nav button')){
-  const active=b.dataset.id===id;
-  b.setAttribute('aria-pressed',active);
-  if(active)stage.style.setProperty('--ink',b.style.getPropertyValue('--tone'));
+ stage.style.setProperty('--d',model.duration+'ms');
+ stage.style.setProperty('--ink','#38c8c8');
+ stage.setAttribute('class','play cut '+model.mode);
+ animations=stage.getAnimations({subtree:true}).filter(a=>a.animationName!=='pulse');
+ for(const a of animations){
+   a.playbackRate=model.slow ? .5 : 1;
+   if(paused)a.pause();
+   a.currentTime=ms;
  }
- stage.style.setProperty('--d',duration+'ms');
- stage.setAttribute('class','play '+id);
- $('output').textContent='Golpes '+duration*.30+' y '+duration*.65+' ms · Total '+duration+' ms';
- timer=setTimeout(()=>stage.setAttribute('class',''),duration+30);
+ show(ms);
+ if(!paused)frame=requestAnimationFrame(tick);
 }
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>play(b.dataset.id));
-$('#repeat').onclick=()=>play(selected);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ model.mode=b.dataset.mode;
+ for(const other of document.querySelectorAll('nav button'))other.setAttribute('aria-pressed',other===b);
+ play(model.paused?+seek.value:0,model.paused);
+});
+seek.oninput=()=>{if(!model.paused)play(+seek.value,true);else{for(const a of animations)a.currentTime=+seek.value;show(+seek.value)}};
+$('#repeat').onclick=()=>play();
+$('#one').onclick=()=>play(420,true);
+$('#two').onclick=()=>play(910,true);
 $('#speed').onclick=e=>{
- factor=factor===1?2:1;
- e.currentTarget.textContent=factor===2?'Velocidad ×0,5':'Velocidad ×1';
- e.currentTarget.setAttribute('aria-pressed',factor===2);
- play(selected);
+ model.slow=!model.slow;
+ e.currentTarget.textContent=model.slow?'Velocidad ×0,5':'Velocidad ×1';
+ e.currentTarget.setAttribute('aria-pressed',model.slow);
+ play();
 };
-play(selected);
+play();
 </script></html>
