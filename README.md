@@ -2,6 +2,10 @@
 
 Una skill reúne instrucciones para repetir una tarea con criterios claros. Cada skill tendrá su propia carpeta con un archivo `SKILL.md` y, si hacen falta, scripts, referencias o plantillas.
 
+## [Imágenes interactivas](imagenes-interactivas/SKILL.md)
+
+Usa `$imagenes-interactivas` para crear escenas que respondan al clic, al toque y a la pulsación larga. Incluye un [controlador de gestos](imagenes-interactivas/assets/press.js) y [pruebas para WebKit y Chromium](imagenes-interactivas/scripts/test-press.mjs).
+
 ## [Ataques 2D](ataques-2d/SKILL.md)
 
 [Descarga Torneo lunar con 12 armas](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/torneo-lunar.html) y abre el HTML sin conexión. Activa **Agarre**, selecciona **Carga** o **Impacto** y alterna **Antes** y **Después** para comparar la misma pose. Consulta la [guía de agarres](ataques-2d/references/agarres.md).

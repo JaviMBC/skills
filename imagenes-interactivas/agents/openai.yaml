@@ -1,0 +1,4 @@
+interface:
+  display_name: "Imágenes interactivas"
+  short_description: "Crea escenas con toques y pulsaciones largas"
+  default_prompt: "Usa $imagenes-interactivas para dar vida a una escena con clics y pulsaciones largas."
