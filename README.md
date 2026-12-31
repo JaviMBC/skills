@@ -4,9 +4,9 @@ Una skill reúne instrucciones para repetir una tarea con criterios claros. Cada
 
 ## [Ataques 2D](ataques-2d/SKILL.md)
 
-[Descarga el comparador de 13 ataques](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/comparador.html) y abre el HTML sin conexión. **Antes** reproduce la versión publicada de cada demo y **Después** añade pausas de impacto, cámara, trayectorias curvas, iluminación y partículas. Elige un ataque en el menú, arrastra la barra o pulsa un golpe. Desactiva **Comparar** para ampliar la versión nueva. **Cámara** permite aislar el zoom y la sacudida. El reloj indica los milisegundos de la animación original.
+[Descarga el comparador de 17 ataques](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/comparador.html) y abre el HTML sin conexión. **Antes** muestra la animación base y **Después** añade pausas de impacto, cámara, trayectorias curvas, iluminación y partículas. Elige un ataque en el menú, arrastra la barra o pulsa un golpe. Desactiva **Comparar** para ampliar la versión nueva. **Cámara** permite aislar el zoom y la sacudida. El reloj indica los milisegundos de la animación original.
 
-Las cuatro demos base se conservan para comparar. Para reconstruir el visor tras editar sus fuentes, ejecuta `python3 ataques-2d/scripts/build.py` desde la raíz del repositorio.
+Las cinco demos base se conservan para comparar. Para reconstruir el visor tras editar sus fuentes, ejecuta `python3 ataques-2d/scripts/build.py` desde la raíz del repositorio.
 
 Genera animaciones originales para juegos web y WebView con CSS, SVG y una vista previa interactiva. [Descarga la demo](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/demo.html) y abre el archivo HTML en tu navegador. Selecciona Corte lunar, Cometa, Centella o Glaciar y pulsa el control de velocidad para observar el contacto a cámara lenta.
 
@@ -15,6 +15,8 @@ La segunda demo, [Artes celestes](https://raw.githubusercontent.com/JaviMBC/skil
 [Doble filo](ataques-2d/assets/doble-filo.html) combina dos golpes a los 420 y 910 ms de una animación de 1400 ms.
 
 [Ritos del Eclipse](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/ritos-del-eclipse.html) incluye Fénix (`bird`), Cadenas (`bind`), Leviatán (`tide`) y Espejismo (`mirror`). En Espejismo, pulsa **Corte 1**, **Corte 2** y **Remate** para revisar los contactos a los 420, 680 y 1000 ms a velocidad normal.
+
+[Arsenal astral](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/arsenal-astral.html) incluye arco, ballesta, pistolas dobles y fusil. En el comparador, **Antes** muestra estos cuatro disparos sin la capa adicional de efectos y **Después** reproduce la versión completa. Pulsa **Vuelo** para aislar la trayectoria o selecciona cada tiro de la ráfaga.
 
 En Duelo lunar y Artes celestes, selecciona un ataque y pulsa **Impacto**. Alterna **Antes** y **Después** o arrastra el control de tiempo para comparar cualquier instante. **Ver todos** recorre la colección y **Bucle** repite el ataque seleccionado.
 

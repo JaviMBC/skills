@@ -1,4 +1,4 @@
-"""Rebuild the offline viewer from the four unmodified reference demos."""
+"""Rebuild the offline viewer from the five reference demos."""
 import json,re,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
@@ -26,6 +26,20 @@ for name in ['demo','artes-celestes','doble-filo','ritos-del-eclipse']:
     js=js.replace('document.querySelector(s)','root.querySelector(s)')
     if name=='doble-filo':js+="const colors={cut:['#42efea','#215efb','#ffca54',-32]};"
     scenes.append('function(root){root.innerHTML='+json.dumps('<style>'+css+'</style>'+svg)+';\n'+js+'\nreturn {stage,emit,times,colors}}')
+# Reuse the standalone ranged demo's scene and timeline, without its transport controls.
+ranged=(assets/'arsenal-astral.html').read_text()
+markup=ranged[ranged.index('<style>'):ranged.index('<nav')].replace('<main>','')
+source=ranged.split('<script>')[1]
+init=source[:source.index('const sheet=')].replace('document.querySelector(s)','root.querySelector(s)')
+weapons=source[source.index('const weapons='):source.index('const motion=')]
+rig=source[source.index('const make='):source.index('function updateClock(')]
+scenes.append('function(root,improved,index){root.innerHTML='+json.dumps(markup)+';\n'+init+weapons+"""
+const model=weapons[index], updateClock=()=>{};
+let ms=0,tracks=[],fx=[],hits=[];
+"""+rig+"""
+setup();
+return {render,tracks,effects:fx,hits,duration:model.duration,shots:model.shots};
+}""")
 def read(path):return (root/path).read_text()
 page=read('scripts/viewer.html')
 for token,data in [('SCENES',',\n'.join(scenes)),('PROFILES',read('assets/particles/profiles.json')),('GENERATOR',read('scripts/particle-generator.js')),('SHEET',json.dumps(sprites)),('EFFECTS',read('assets/effects/combat.js'))]:

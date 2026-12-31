@@ -35,12 +35,13 @@ const profiles=/*PROFILES*/;
 const $=q=>document.querySelector(q);
 const pick=$('#pick'),bar=$('#bar'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 const roots=[...document.querySelectorAll('.screen')].map(e=>e.attachShadow({mode:'open'}));
-const groups=['Duelo lunar','Artes celestes','Doble filo','Ritos del Eclipse'];
+const groups=['Duelo lunar','Artes celestes','Doble filo','Ritos del Eclipse','Arsenal astral'];
 const catalog=[
  [0,'cut','Corte lunar','spark'],[0,'fire','Cometa','ember'],[0,'bolt','Centella','spark'],[0,'ice','Glaciar','shard'],
  [1,'petals','Flor fugaz','petal'],[1,'gold','Juicio solar','spark'],[1,'jade','Dragón de jade','dust'],[1,'void','Singularidad','dust'],
  [2,'cut','Doble filo','spark',[420,910]],
- [3,'bird','Fénix','ember'],[3,'bind','Cadenas','spark'],[3,'tide','Leviatán','shard'],[3,'mirror','Espejismo','spark',[420,680,1000]]
+ [3,'bird','Fénix','ember'],[3,'bind','Cadenas','spark'],[3,'tide','Leviatán','shard'],[3,'mirror','Espejismo','spark',[420,680,1000]],
+ [4,0,'Arco'],[4,1,'Ballesta'],[4,2,'Pistolas dobles'],[4,3,'Fusil']
 ];
 groups.forEach((g,n)=>{
  const group=document.createElement('optgroup');group.label=g;
@@ -50,6 +51,11 @@ groups.forEach((g,n)=>{
 let index=8,panels=[],duration,hits,ms=0,rate=1,playing=false,loop=false,tour=false,cam=true,raf,start,wait;
 function scene(root,improved){
  const [group,id,,kind,contact]=catalog[index];
+ if(group===4){
+   const panel=scenes[group](root,improved,id);
+   duration=panel.duration;hits=panel.hits;
+   return panel;
+ }
  const {stage,emit,times,colors}=scenes[group](root);
  duration=times[id];hits=contact||[duration/2];
  emit(id);
@@ -73,7 +79,8 @@ function scene(root,improved){
 function draw(value){
  ms=Math.min(duration,Math.max(0,value));bar.value=ms;
  $('#clock').textContent=Math.round(ms)+' / '+duration+' ms';
- for(const {tracks,effects,enhanced} of panels){
+ for(const {tracks,effects,enhanced,render} of panels){
+   if(render){render(ms);continue}
    const t=enhanced?poseTime(ms,hits,duration):ms;
    for(const a of tracks)a.currentTime=t;
    for(const a of effects)a.currentTime=ms;
@@ -102,7 +109,9 @@ function load(n,auto=true){
  panels=roots.map((root,i)=>scene(root,i===1));
  bar.max=duration;
  const marks=$('.marks');marks.replaceChildren();
- const cues=[['Carga',Math.round(hits[0]*.7)],...hits.map((h,i)=>[hits.length===1?'Impacto':'Golpe '+(i+1),h]),['Dispersión',Math.round(hits.at(-1)+Math.min(175,duration*.15))]];
+ const shot=panels[0].shots?.[0];
+ const prep=shot?[['Carga',shot[0]-85],['Vuelo',Math.round((shot[0]+shot[1])/2)]]:[['Carga',Math.round(hits[0]*.7)]];
+ const cues=[...prep,...hits.map((h,i)=>[hits.length===1?'Impacto':(shot?'Tiro ':'Golpe ')+(i+1),h]),['Dispersión',Math.round(hits.at(-1)+Math.min(175,duration*.15))]];
  for(const [label,t] of cues){
    const b=document.createElement('button');b.textContent=label;b.title=t+' ms';
    b.onclick=()=>{setTour(false);stop();draw(t);$('#run').textContent='Continuar'};marks.append(b);

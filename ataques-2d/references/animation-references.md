@@ -2,7 +2,7 @@
 
 ## Ejemplos locales
 
-Abre el [comparador](../assets/comparador.html) para ver los trece ataques y aislar el efecto de cámara. Las versiones base están en [Duelo lunar](../assets/demo.html), [Artes celestes](../assets/artes-celestes.html), [Doble filo](../assets/doble-filo.html) y [Ritos del Eclipse](../assets/ritos-del-eclipse.html).
+Abre el [comparador](../assets/comparador.html) para ver los 17 ataques y aislar el efecto de cámara. Las versiones base están en [Duelo lunar](../assets/demo.html), [Artes celestes](../assets/artes-celestes.html), [Doble filo](../assets/doble-filo.html), [Ritos del Eclipse](../assets/ritos-del-eclipse.html) y [Arsenal astral](../assets/arsenal-astral.html).
 
 Para invocaciones, estudia cómo el cuerpo de Leviatán sigue la ola o cómo se pliegan las alas de Fénix. Para combos contrasta las dos direcciones de Doble filo con las réplicas de Espejismo.
 
