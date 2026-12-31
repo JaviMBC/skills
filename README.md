@@ -10,6 +10,8 @@ La segunda demo, [Artes celestes](https://raw.githubusercontent.com/JaviMBC/skil
 
 [Doble filo](ataques-2d/assets/doble-filo.html) combina dos golpes a los 420 y 910 ms de una animación de 1400 ms.
 
+En Duelo lunar y Artes celestes, selecciona un ataque y pulsa **Impacto**. Alterna **Antes** y **Después** o arrastra el control de tiempo para comparar cualquier instante. **Ver todos** recorre la colección y **Bucle** repite el ataque seleccionado.
+
 Para instalar la skill, copia la carpeta completa `ataques-2d` en `~/.codex/skills/` y abre una sesión nueva. Prueba esta petición.
 
 > Usa $ataques-2d para animar un arquero con disparo rápido, flecha explosiva y lluvia de flechas. Muéstrame los tres ataques y sus tiempos de impacto.
