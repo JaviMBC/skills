@@ -8,6 +8,8 @@ Genera animaciones originales para juegos web y WebView con CSS, SVG y una vista
 
 La segunda demo, [Artes celestes](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/artes-celestes.html), incluye Flor fugaz (`petals`), Juicio solar (`gold`), Dragón de jade (`jade`) y Singularidad (`void`). Pulsa «Ver todos» para reproducir los cuatro ataques en secuencia.
 
+[Doble filo](ataques-2d/assets/doble-filo.html) combina dos golpes a los 420 y 910 ms de una animación de 1400 ms.
+
 Para instalar la skill, copia la carpeta completa `ataques-2d` en `~/.codex/skills/` y abre una sesión nueva. Prueba esta petición.
 
 > Usa $ataques-2d para animar un arquero con disparo rápido, flecha explosiva y lluvia de flechas. Muéstrame los tres ataques y sus tiempos de impacto.
