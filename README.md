@@ -4,6 +4,8 @@ Una skill reúne instrucciones para repetir una tarea con criterios claros. Cada
 
 ## [Ataques 2D](ataques-2d/SKILL.md)
 
+[Descarga Torneo lunar con 12 armas](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/torneo-lunar.html) y abre el HTML sin conexión. Activa **Agarre**, selecciona **Carga** o **Impacto** y alterna **Antes** y **Después** para comparar la misma pose. Consulta la [guía de agarres](ataques-2d/references/agarres.md).
+
 [Descarga el comparador de 17 ataques](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/comparador.html) y abre el HTML sin conexión. **Antes** muestra la animación base y **Después** añade pausas de impacto, cámara, trayectorias curvas, iluminación y partículas. Elige un ataque en el menú, arrastra la barra o pulsa un golpe. Desactiva **Comparar** para ampliar la versión nueva. **Cámara** permite aislar el zoom y la sacudida. El reloj indica los milisegundos de la animación original.
 
 Las cinco demos base se conservan para comparar. Para reconstruir el visor tras editar sus fuentes, ejecuta `python3 ataques-2d/scripts/build.py` desde la raíz del repositorio.
