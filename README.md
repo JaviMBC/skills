@@ -10,6 +10,8 @@ La segunda demo, [Artes celestes](https://raw.githubusercontent.com/JaviMBC/skil
 
 [Doble filo](ataques-2d/assets/doble-filo.html) combina dos golpes a los 420 y 910 ms de una animación de 1400 ms.
 
+[Ritos del Eclipse](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/ritos-del-eclipse.html) incluye Fénix (`bird`), Cadenas (`bind`), Leviatán (`tide`) y Espejismo (`mirror`). En Espejismo, pulsa **Corte 1**, **Corte 2** y **Remate** para revisar los contactos a los 420, 680 y 1000 ms a velocidad normal.
+
 En Duelo lunar y Artes celestes, selecciona un ataque y pulsa **Impacto**. Alterna **Antes** y **Después** o arrastra el control de tiempo para comparar cualquier instante. **Ver todos** recorre la colección y **Bucle** repite el ataque seleccionado.
 
 Para instalar la skill, copia la carpeta completa `ataques-2d` en `~/.codex/skills/` y abre una sesión nueva. Prueba esta petición.
