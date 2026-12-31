@@ -26,7 +26,7 @@ Por defecto, diseña ataques espectaculares con varias capas de efectos y partí
 
 ## Implementar e integrar
 
-Usa [la demo ejecutable](assets/demo.html) como referencia para las capas SVG, los tiempos y los controles. Adapta el arte y las trayectorias al encargo. Encapsula selectores y nombres de keyframes al integrar. Usa un contenedor para el desplazamiento y otro para el giro. Para reflejar el ataque, invierte el grupo exterior sin invertir textos.
+Usa [la demo ejecutable](assets/demo.html) como referencia para las capas SVG, los tiempos y los controles. Consulta [Artes celestes](assets/artes-celestes.html) para ataques aéreos, invocaciones, proyectiles curvos, vórtices y reproducción en secuencia. Adapta el arte y las trayectorias al encargo. Encapsula selectores y nombres de keyframes al integrar. Usa un contenedor para el desplazamiento y otro para el giro. Para reflejar el ataque, invierte el grupo exterior sin invertir textos.
 
 Prioriza transform y opacity. Limita filtros a regiones pequeñas y evita recalcular el diseño en cada fotograma. Reutiliza bibliotecas CSS mantenidas y compatibles con el proyecto para efectos auxiliares. Fija su versión, conserva la licencia y empaqueta solo lo necesario. La demo integra pulse de Animate.css 4.1.1.
 

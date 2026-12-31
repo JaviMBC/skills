@@ -6,11 +6,13 @@ Una skill reúne instrucciones para repetir una tarea con criterios claros. Cada
 
 Genera animaciones originales para juegos web y WebView con CSS, SVG y una vista previa interactiva. [Descarga la demo](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/demo.html) y abre el archivo HTML en tu navegador. Selecciona Corte lunar, Cometa, Centella o Glaciar y pulsa el control de velocidad para observar el contacto a cámara lenta.
 
+La segunda demo, [Artes celestes](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/artes-celestes.html), incluye Flor fugaz (`petals`), Juicio solar (`gold`), Dragón de jade (`jade`) y Singularidad (`void`). Pulsa «Ver todos» para reproducir los cuatro ataques en secuencia.
+
 Para instalar la skill, copia la carpeta completa `ataques-2d` en `~/.codex/skills/` y abre una sesión nueva. Prueba esta petición.
 
 > Usa $ataques-2d para animar un arquero con disparo rápido, flecha explosiva y lluvia de flechas. Muéstrame los tres ataques y sus tiempos de impacto.
 
-En la demo, cada botón llama a `play(id)` con `cut`, `fire`, `bolt` o `ice`. El contacto ocurre al 50 % de la duración indicada en `times`. El control de velocidad duplica la duración visual. La demo integra el efecto pulse de Animate.css 4.1.1 con su licencia MIT.
+En la primera demo, cada botón llama a `play(id)` con `cut`, `fire`, `bolt` o `ice`. El contacto ocurre al 50 % de la duración indicada en `times`. El control de velocidad duplica la duración visual. La demo integra el efecto pulse de Animate.css 4.1.1 con su licencia MIT.
 
 ## Cómo proponer una skill
 
