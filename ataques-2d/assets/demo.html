@@ -1,0 +1,223 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ataques 2D · Duelo lunar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#253146);font:14px system-ui}
+main{max-width:980px;margin:auto}
+#arena{width:100%;display:block;border-radius:16px;background:#10142d;--ink:#70f9fa}
+button{color:inherit;cursor:pointer;background:transparent;border:1px solid var(--border,#8894aa66);border-radius:11px;font:inherit;font-weight:600;min-height:44px;touch-action:manipulation}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+nav button{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 3px}
+nav svg{width:24px;height:24px;fill:var(--tone)}
+nav button[aria-pressed=true]{background:#192139;color:white;border-color:var(--tone);box-shadow:inset 0 -3px var(--tone)}
+footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+footer button{padding:0 13px}#repeat{background:#3347ad;color:white;border:none}
+output{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:580px){nav{grid-template-columns:1fr 1fr}output{width:100%;text-align:center}footer button{flex:1}}
+/* Animate.css 4.1.1
+The MIT License (MIT)
+
+Copyright (c) 2020 Daniel Eden
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/* originally authored by Nick Pettit - https://github.com/nickpettit/glide */
+
+@keyframes pulse {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+
+  50% {
+    transform: scale3d(1.05, 1.05, 1.05);
+  }
+
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.pulse {
+  animation-name: pulse;
+  animation-timing-function: ease-in-out;
+}
+.core{transform-origin:615px 211px;animation:pulse 2s ease-in-out infinite}
+.fx,.quiet{opacity:0}
+.play .move{animation:cast var(--d) both}
+.play.cut .move{animation-name:dash}
+.play .arm{transform-origin:186px 207px;animation:swing var(--d) both}
+.play .coat{transform-origin:174px 228px;animation:lean var(--d) both}
+.play .enemy{transform-origin:615px 258px;animation:recoil var(--d) both}
+.play .burst,.play .wave,.play.cut .arc,.play.bolt .bolt,.play.ice .ice,.play.fire .orb,.play .charge{animation:burst var(--d) both}
+.play .wave{animation-name:wave;transform-origin:615px 211px}
+.play .burst{transform-origin:615px 211px}
+.play.cut .arc{animation-name:arc;transform-origin:506px 212px}
+.play.fire .orb{animation-name:fire;transform-origin:307px 185px}
+.play.ice .ice{animation-name:frost;transform-origin:615px 275px}
+.play.bolt .bolt{animation-name:bolt}
+.play .charge{animation-name:charge;transform-origin:318px 182px}
+.cut .charge{display:none}
+@keyframes dash{0%,100%{transform:none}25%{transform:translateX(-22px)}47%,54%{transform:translateX(310px)}68%{transform:translateX(325px)}}
+@keyframes cast{0%,100%{transform:none}27%{transform:translateX(-12px)}42%,60%{transform:translateX(6px)}}
+@keyframes lean{0%,100%{transform:none}23%{transform:rotate(-14deg)}45%,56%{transform:rotate(11deg)}}
+.play:not(.cut) .arm{animation-name:aim}
+@keyframes aim{0%,100%{transform:none}22%{transform:rotate(-50deg)}37%,54%{transform:rotate(0)}65%{transform:rotate(13deg)}}
+@keyframes swing{0%,100%{transform:none}25%{transform:rotate(-94deg)}46%,54%{transform:rotate(12deg)}68%{transform:rotate(38deg)}}
+@keyframes recoil{0%,49%,100%{transform:none}54%,59%{transform:translate(31px,-9px) rotate(15deg)}74%{transform:translate(10px,2px) rotate(-6deg)}}
+@keyframes charge{0%,18%,49%,100%{opacity:0;transform:scale(.3)}39%{opacity:1;transform:scale(1.2)}}
+@keyframes burst{0%,48%{opacity:0;transform:scale(.1)}50%,54%{opacity:1;transform:scale(1)}77%,100%{opacity:0;transform:scale(1.45)}}
+@keyframes wave{0%,49%{opacity:0;transform:scale(.15)}53%{opacity:1}78%,100%{opacity:0;transform:scale(2)}}
+@keyframes arc{0%,37%{opacity:0;transform:rotate(-85deg) scale(.5)}47%,54%{opacity:1;transform:rotate(0)}70%,100%{opacity:0;transform:rotate(45deg)}}
+@keyframes fire{0%,28%{opacity:0;transform:scale(.12)}37%{opacity:1;transform:scale(.8);animation-timing-function:linear}50%{opacity:1;transform:translate(308px,26px)}55%,100%{opacity:0;transform:translate(324px,26px) scale(1.4)}}
+@keyframes frost{0%,38%{opacity:0;transform:scaleY(0)}50%,66%{opacity:1;transform:scaleY(1)}89%,100%{opacity:0;transform:translateY(-13px)}}
+@keyframes bolt{0%,45%{opacity:0;transform:translateY(-202px)}50%,58%{opacity:1;transform:none}71%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+#arena *{animation:none!important}
+#arena.play .quiet{opacity:.85}
+}
+</style>
+<main>
+<svg id="arena" viewBox="0 0 800 360" role="img" aria-label="Espadachina de bufanda roja frente a un espíritu con máscara en un bosque a la luz de la luna" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0e1233"/><stop offset=".46" stop-color="#41448a"/><stop offset=".75" stop-color="#c187a1"/><stop offset="1" stop-color="#33395e"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#474774"/><stop offset=".36" stop-color="#252846"/><stop offset="1" stop-color="#0b0f26"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#a8ecff" stop-opacity=".6"/><stop offset="1" stop-color="#6f89ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="magic"><stop stop-color="white"/><stop offset=".3" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--ink)" stop-opacity="0"/></radialGradient>
+<linearGradient id="gem" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#8bfaff"/><stop offset="1" stop-color="#5455df"/></linearGradient>
+<path id="pine" d="M0 0l-9 24 6-4-14 25 9-4-16 23 19-4v18h9V60l19 4-15-23 9 4L4 20l5 4Z"/>
+<g id="gate"><path d="M-70 0Q0 12 70 0L60 10Q0 19-60 10ZM-54 21H54V26H-54ZM-39 9h8l-4 80h-11ZM39 9h-8l4 80h11ZM-3 10H3V22H-3Z"/></g>
+<path id="spark" d="M0-8L1-1 6 0 1 1 0 8-1 1-6 0-1-1Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V360H0Z"/>
+<circle fill="url(#aura)" cx="403" cy="102" r="189"/><circle fill="#fff6de" cx="403" cy="102" r="55"/>
+<g id="stars" fill="#fff6db"/>
+<path fill="#aba5dd" opacity=".5" d="M172 99h93l12-5 75-1 31 5h-57l-14 4ZM445 72l19-5h55l13 4h60l-33 4H425ZM318 126h98l19-5h32l24 7H310Z"/>
+<path fill="#51538b" d="M0 123L93 77 191 151 249 119 310 166 380 144 453 183 566 98 600 125 704 48 800 87V253H0Z"/>
+<path fill="#343963" d="M0 103L157 159 210 142 359 216 474 174 540 183 633 125 703 156 800 93V260H0Z"/>
+<g fill="#252946"><use href="#gate" transform="translate(406 150) scale(.87)"/><path d="M0 162Q150 184 305 221L405 210 502 224 800 155V262H0Z"/></g>
+<g id="trees" fill="#171c39"/>
+<path fill="url(#floor)" d="M0 247Q400 232 800 247V360H0Z"/>
+<g stroke="#948ac0" opacity=".32" fill="none"><path d="M0 262H800M0 287H800M0 325H800M337 243L258 360M463 243L542 360M225 243L0 337M575 243L800 337"/><ellipse cx="400" cy="275" rx="157" ry="23"/><ellipse cx="400" cy="275" rx="135" ry="19"/><path d="M255 275L400 257 545 275 400 293Z"/></g>
+<g fill="#0c1027"><path d="M0 0H143L103 15 108 22 63 18 40 38 84 35 116 49 75 47 35 65 21 183 0 213ZM800 0H695L727 14 694 23 747 19 779 43 754 101 774 83 800 193ZM0 360V279L39 318 32 291 62 324 129 315 89 335 273 360H580L714 329 686 316 746 323 784 287 778 314 800 292V360Z"/></g>
+<g id="leaves" fill="#f096ad"/>
+<ellipse cx="615" cy="274" rx="55" ry="8" fill="#101128"/>
+<g class="enemy"><g class="core">
+<path fill="#170e32" stroke="#9255dd" stroke-width="3" d="M578 214Q544 201 559 160Q563 185 584 179L618 172 654 186Q680 173 667 144Q697 182 660 209L681 235 654 228Q651 263 676 252Q653 275 628 250L616 263 596 246 566 258 578 232 550 240Z"/>
+<path fill="#6d37b1" d="M575 198L595 229 590 243 604 235 618 255 632 229 656 213 639 250 631 242 616 263 599 242 575 251 585 224Z"/>
+<path fill="#efe1fb" d="M586 190L557 145 589 168 614 162 642 169 670 140 646 201 633 220 611 237 585 213Z"/>
+<path fill="#bba3de" d="M614 162L642 169 670 140 646 201 633 220 611 237 621 209 611 193Z"/>
+<path fill="#30153f" d="M581 184L607 194 604 206 588 201ZM644 184L617 194 620 206 637 201ZM603 214L612 219 622 213 612 229Z"/>
+<path fill="#ff387d" d="M587 190L605 197 600 201ZM638 190L620 197 624 201ZM612 168L618 180 612 189 606 180Z"/>
+</g></g>
+<g class="move">
+<ellipse cx="180" cy="275" rx="58" ry="7" fill="#101128"/>
+<path fill="#13152c" stroke="#8794c0" stroke-width="2" d="M161 222L192 222 216 241 220 266 234 274 206 274 196 250 176 243 150 265 155 274 122 274 137 261Z"/>
+<g class="coat">
+<path fill="#981b45" d="M174 192Q132 192 113 165L69 160 99 172 84 176Q126 175 132 202L168 209Z"/>
+<path fill="#ff5264" d="M178 194Q134 219 91 192L54 207 92 200Q130 232 177 202Z"/>
+<path fill="#232346" stroke="#a3c7ef" stroke-width="2" d="M165 189L191 190 194 219 207 248 170 237 129 246 154 215Z"/>
+<path fill="#575887" d="M160 199L180 204 162 217 145 229Z"/>
+<path fill="#f8be63" d="M154 218L195 215 195 223 151 226Z"/>
+<path fill="#ffcead" d="M161 161H205V181L190 196 164 184Z"/>
+<path fill="#1e1a3b" d="M185 174L201 170 193 181H188Z"/>
+<path fill="#c1d9ff" stroke="#323360" stroke-width="2" d="M163 165Q121 121 93 156L109 153 94 174 127 157 115 170 149 162 146 192 166 183 177 190 179 167 188 177 192 161 215 169 205 149 210 143 185 146 163 134 169 146 139 142Z"/>
+<path fill="white" d="M146 147L180 151 167 140 184 149 204 148 209 160 188 154 166 176 173 157Z"/>
+<path fill="#fa3855" d="M154 182L195 191 192 201 151 194Z"/>
+</g>
+<g class="arm">
+<path fill="#36315c" stroke="#e0e9ff" stroke-width="3" d="M176 200L190 200 200 213 215 209 217 222 192 226 175 215Z"/>
+<path fill="#eefaff" stroke="#89f7ff" stroke-width="2" d="M226 209L320 181 298 195 227 217Z"/>
+<path stroke="#ffcb67" stroke-width="6" d="M200 220L228 212M221 201L230 225"/>
+<circle class="fx charge" cx="318" cy="182" r="44" fill="url(#magic)"/>
+</g></g>
+<g class="fx arc">
+<path fill="#50f8ff" d="M225 175Q734 42 608 237Q551 309 291 268Q532 277 574 217Q652 113 225 175Z"/>
+<path fill="white" d="M289 159Q762 70 575 262Q733 86 289 159Z"/>
+<path fill="#b5ffff" d="M125 216L443 206 417 215ZM201 241L483 230 433 238Z"/>
+</g>
+<g class="fx orb">
+<path fill="#ff492b" d="M159 162L247 173 221 150Q353 156 330 201Q326 233 187 204L234 195Z"/>
+<path fill="#ffbe30" d="M208 171Q328 146 335 190Q334 210 235 204L273 186Z"/>
+<circle cx="307" cy="185" r="49" fill="url(#magic)"/><circle cx="307" cy="185" r="17" fill="#ffffda"/>
+</g>
+<g class="fx ice" fill="url(#gem)" stroke="#d7faff" stroke-width="2">
+<path d="M540 273L499 174 576 240 564 107 624 205 682 122 664 235 723 191 687 274Z"/>
+<path d="M559 273L536 207 607 251 636 154 646 250 685 211 667 276Z"/>
+</g>
+<g class="fx bolt" fill="#bf77ff">
+<path d="M630 0H711L638 80 680 69 599 172 633 152 606 226 555 261 591 190 556 201 613 111 575 117Z"/>
+<path fill="white" d="M657 0H683L619 93 653 83 583 182 616 165 594 224 605 177 564 201 631 99 598 111Z"/>
+<path fill="none" stroke="#f3c4ff" stroke-width="4" d="M605 89L539 58 531 73 465 19M631 125L709 91 704 122 780 69"/>
+</g>
+<circle class="fx wave" cx="615" cy="211" r="54" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<g class="fx burst">
+<circle cx="615" cy="211" r="69" fill="url(#magic)"/>
+<path fill="white" d="M615 137L625 195 710 163 634 214 667 266 614 225 546 265 594 214 510 194 604 197Z"/>
+<g id="rays" fill="var(--ink)"/></g>
+<circle class="quiet" cx="615" cy="211" r="72" stroke="var(--ink)" stroke-width="5" fill="none"/>
+</svg>
+<nav aria-label="Elegir y lanzar ataque">
+<button data-id="cut" style="--tone:#38c8c8" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M22 1L20 8 10 17 7 14ZM4 12L12 20 10 22 7 19 3 23 1 21 5 17 2 14Z"/></svg>Corte lunar</button>
+<button data-id="fire" style="--tone:#ff874d"><svg viewBox="0 0 24 24"><path d="M10 1Q22 9 20 16Q19 22 12 23Q17 17 11 13Q12 17 8 21Q0 17 6 8L8 12Q13 8 10 1Z"/></svg>Cometa</button>
+<button data-id="bolt" style="--tone:#b587ff"><svg viewBox="0 0 24 24"><path d="M13 1H21L14 10H20L5 24 10 14H4Z"/></svg>Centella</button>
+<button data-id="ice" style="--tone:#57afff"><svg viewBox="0 0 24 24"><path d="M1 7L8 14 12 1 16 14 23 7 18 22H6Z"/></svg>Glaciar</button>
+</nav>
+<footer><button id="repeat">↻ Repetir</button><button id="speed" aria-pressed="false">Velocidad ×1</button><output aria-live="polite"></output></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),stage=$('#arena');
+function draw(id,shape,attributes){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',shape);
+ for(const [key,val] of Object.entries(attributes))el.setAttribute(key,val);
+ $('#'+id).append(el);
+}
+for(let i=1;i<=88;i++){
+ let x=i*157%800,y=i*i*17%149;
+ draw('stars','use',{href:'#spark',transform:'translate('+x+' '+y+') scale('+(i%7===0?.73:.23)+')'});
+ if(i<42)draw('trees','use',{href:'#pine',transform:'translate('+x+' 250) scale('+(0.35+Math.abs(x-400)/320+i%4*.18)+') translate(0 -77)'});
+ if(i<30)draw('leaves','ellipse',{rx:4,ry:1.6,transform:'translate('+x+' '+(i*53%340)+') rotate('+(i*37)+')'});
+ if(i<17)draw('rays','path',{d:'M-3 -48L0 -'+(65+i%4*11)+' 3 -48Z',transform:'translate(615 211) rotate('+(i*22.5)+')'});
+}
+const times={cut:880,fire:1240,bolt:1100,ice:1480};
+let selected='cut',factor=1,timer;
+function play(id){
+ selected=id;
+ clearTimeout(timer);
+ stage.setAttribute('class','');
+ stage.getBoundingClientRect();
+ const duration=times[id]*factor;
+ for(const b of document.querySelectorAll('nav button')){
+  const active=b.dataset.id===id;
+  b.setAttribute('aria-pressed',active);
+  if(active)stage.style.setProperty('--ink',b.style.getPropertyValue('--tone'));
+ }
+ stage.style.setProperty('--d',duration+'ms');
+ stage.setAttribute('class','play '+id);
+ $('output').textContent='Impacto '+duration/2+' ms · Total '+duration+' ms';
+ timer=setTimeout(()=>stage.setAttribute('class',''),duration+30);
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>play(b.dataset.id));
+$('#repeat').onclick=()=>play(selected);
+$('#speed').onclick=e=>{
+ factor=factor===1?2:1;
+ e.currentTarget.textContent=factor===2?'Velocidad ×0,5':'Velocidad ×1';
+ e.currentTarget.setAttribute('aria-pressed',factor===2);
+ play(selected);
+};
+play(selected);
+</script></html>

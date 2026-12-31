@@ -2,6 +2,16 @@
 
 Una skill reúne instrucciones para repetir una tarea con criterios claros. Cada skill tendrá su propia carpeta con un archivo `SKILL.md` y, si hacen falta, scripts, referencias o plantillas.
 
+## [Ataques 2D](ataques-2d/SKILL.md)
+
+Genera animaciones originales para juegos web y WebView con CSS, SVG y una vista previa interactiva. [Descarga la demo](https://raw.githubusercontent.com/JaviMBC/skills/main/ataques-2d/assets/demo.html) y abre el archivo HTML en tu navegador. Selecciona Corte lunar, Cometa, Centella o Glaciar y pulsa el control de velocidad para observar el contacto a cámara lenta.
+
+Para instalar la skill, copia la carpeta completa `ataques-2d` en `~/.codex/skills/` y abre una sesión nueva. Prueba esta petición.
+
+> Usa $ataques-2d para animar un arquero con disparo rápido, flecha explosiva y lluvia de flechas. Muéstrame los tres ataques y sus tiempos de impacto.
+
+En la demo, cada botón llama a `play(id)` con `cut`, `fire`, `bolt` o `ice`. El contacto ocurre al 50 % de la duración indicada en `times`. El control de velocidad duplica la duración visual. La demo integra el efecto pulse de Animate.css 4.1.1 con su licencia MIT.
+
 ## Cómo proponer una skill
 
 Empieza por una petición que harías de verdad y describe qué resultado aceptarías. Puedes copiar esta ficha y rellenar solo lo que tengas claro.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ataques 2D"
+  short_description: "Anima combates 2D con CSS y vista previa interactiva"
+  default_prompt: "Usa $ataques-2d para crear tres ataques originales con CSS y mostrar su vista previa interactiva."
