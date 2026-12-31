@@ -26,6 +26,11 @@ for (const name of ["webkit","chromium"]) {
     await button.press("Enter");
     await button.press("Space");
     await check(["tap","tap","tap","tap"]);
+    await page.keyboard.down("Space");
+    await page.keyboard.press("Enter");
+    await check([]);
+    await page.keyboard.up("Space");
+    await check(["tap"]);
     await button.press("Space",{delay:300});
     await check(["hold","end"]);
     const mouse = page.mouse;

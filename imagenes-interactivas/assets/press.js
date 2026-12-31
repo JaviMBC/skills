@@ -24,7 +24,7 @@ export function createPressGroup({ delay = 480, tolerance = 14 } = {}) {
       !node.closest("[hidden],[inert]") && (actions.enabled?.() ?? true);
     function start(id, e) {
       if (active || !valid()) return;
-      const a = active = {node, actions, id, valid, x:e.clientX, y:e.clientY};
+      const a = active = {node, actions, id, key:e.key, valid, x:e.clientX, y:e.clientY};
       node.dataset.press = "down";
       a.timer = setTimeout(() => {
         if (active !== a) return;
@@ -58,7 +58,7 @@ export function createPressGroup({ delay = 480, tolerance = 14 } = {}) {
       if (!e.repeat) start("key", e);
     });
     on(node, "keyup", e => {
-      if (active?.node === node && active.id === "key" && (e.key === " " || e.key === "Enter")) {
+      if (active?.node === node && active.id === "key" && e.key === active.key) {
         e.preventDefault();
         finish(true);
       }
